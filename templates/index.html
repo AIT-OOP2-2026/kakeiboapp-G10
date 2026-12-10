@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
-    <title>注文管理システム</title>
+    <title>家計簿アプリ</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
 </head>
+
 <body>
-    <h1>注文管理システム</h1>
+    <h1>家計簿アプリ</h1>
     <ul>
-      <li><a href="{{ url_for('user.list') }}">ユーザー（顧客）</a></li>
-      <li><a href="{{ url_for('product.list') }}">製品</a></li>
-      <li><a href="{{ url_for('order.list') }}">注文</a></li>
+        <li><a href="{{ url_for('user.list') }}">ユーザー（家族）</a></li>
+        <li><a href="{{ url_for('product.list') }}">内訳</a></li>
+        <li><a href="{{ url_for('order.list') }}">履歴</a></li>
     </ul>
 </body>
+
 </html>
