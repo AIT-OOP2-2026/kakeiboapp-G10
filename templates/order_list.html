@@ -1,37 +1,76 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <title>データ一覧</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
 </head>
+
 <body>
     <h1>{{ title }}</h1>
     <ul class="breadcrumb">
         <li><a href="{{ url_for('index') }}">HOME</a></li>
-        <li><a href="{{ url_for('order.list') }}">注文一覧</a></li>
+        <li><a href="{{ url_for('order.list') }}">履歴一覧</a></li>
     </ul>
 
-    <a href="{{ url_for('order.add') }}">新規注文追加</a>
+    <!-- 個人／家族の切り替え（選ぶとすぐ切り替わる） -->
+    <form method="get" action="{{ url_for('order.list') }}">
+        <label>表示:
+            <select name="user" onchange="this.form.submit()">
+                <option value="">家族全員</option>
+                {% for user in users %}
+                <option value="{{ user.id }}" {% if selected and selected.id==user.id %}selected{% endif %}>{{ user.name
+                    }}（{{ user.position }}）</option>
+                {% endfor %}
+            </select>
+        </label>
+        <noscript><button type="submit">表示</button></noscript>
+    </form>
+
+    {% if selected %}
+    <a href="{{ url_for('order.add', user=selected.id) }}">新規履歴追加</a>
+    {% else %}
+    <a href="{{ url_for('order.add') }}">新規履歴追加</a>
+    {% endif %}
+
     <table>
         <thead>
             <tr>
                 <th>&nbsp;</th>
-                <th>ユーザー</th>
-                <th>製品</th>
-                <th>注文日</th>
+                <th>日付</th>
+                {% if not selected %}<th>ユーザ</th>{% endif %}
+                <th>内容</th>
+                <th>カテゴリ</th>
+                <th>金額</th>
+                <th>支払い方法</th>
             </tr>
         </thead>
         <tbody>
             {% for order in items %}
             <tr>
                 <td><a href="{{ url_for('order.edit', order_id=order.id) }}">編集</a></td>
-                <td>{{ order.user.name }}</td>
-                <td>{{ order.product.name }}</td>
                 <td>{{ order.order_date }}</td>
+                {% if not selected %}<td>{{ order.user.name }}</td>{% endif %}
+                <td>{{ order.product.name }}</td>
+                <td>{{ order.product.category }}</td>
+                <td>{{ "{:,}".format(order.product.price) }}円</td>
+                <td>{{ order.product.payment }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="{{ 6 if selected else 7 }}">履歴はまだありません</td>
             </tr>
             {% endfor %}
         </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="{{ 4 if selected else 5 }}">合計</td>
+                <td>{{ "{:,}".format(total) }}円</td>
+                <td>&nbsp;</td>
+            </tr>
+        </tfoot>
     </table>
 </body>
+
 </html>
