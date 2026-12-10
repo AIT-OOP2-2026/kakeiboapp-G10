@@ -2,7 +2,7 @@ from peewee import SqliteDatabase
 from .db import db
 from .user import User
 from .usage import Usage
-from .order import Order
+from .history import Order
 
 # モデルのリストを定義しておくと、後でまとめて登録しやすくなります
 MODELS = [
