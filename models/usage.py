@@ -1,7 +1,7 @@
 from peewee import Model, CharField, DecimalField
 from .db import db
 
-class Product(Model):
+class Usage(Model):
     name = CharField()
     price = DecimalField()
 
