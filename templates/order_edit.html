@@ -25,10 +25,10 @@
             </select>
         </label><br>
         <label>内訳:
-            <select name="product_id" required>
-                {% for product in products %}
-                <option value="{{ product.id }}" {% if order.product.id==product.id %}selected{% endif %}>{{
-                    product.name }}（{{ "{:,}".format(product.price) }}円）</option>
+            <select name="usage_id" required>
+                {% for usage in usages %}
+                <option value="{{ usage.id }}" {% if order.usage.id==usage.id %}selected{% endif %}>{{
+                    usage.name }}（{{ "{:,}".format(usage.price) }}円）</option>
                 {% endfor %}
             </select>
         </label><br>

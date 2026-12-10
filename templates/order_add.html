@@ -25,9 +25,9 @@
             </select>
         </label><br>
         <label>内訳:
-            <select name="product_id" required>
-                {% for product in products %}
-                <option value="{{ product.id }}">{{ product.name }}（{{ "{:,}".format(product.price) }}円）</option>
+            <select name="usage_id" required>
+                {% for usage in usages %}
+                <option value="{{ usage.id }}">{{ usage.name }}（{{ "{:,}".format(usage.price) }}円）</option>
                 {% endfor %}
             </select>
         </label><br>
