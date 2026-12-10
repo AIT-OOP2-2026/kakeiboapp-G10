@@ -1,5 +1,6 @@
+
 from flask import Blueprint, render_template, request, redirect, url_for
-from models import Order, User, Product
+from models import Order, User, Usage
 from datetime import date
 
 # Blueprintの作成（名前とURLはサンプルのまま。トップページのリンクもそのまま使える）
@@ -24,16 +25,16 @@ def list():
 
     # ユーザと内訳を1回のクエリでまとめて取得（新しい日付順）
     orders = (
-        Order.select(Order, User, Product)
+        Order.select(Order, User, Usage)
         .join(User)
         .switch(Order)
-        .join(Product)
+        .join(Usage)
         .order_by(Order.order_date.desc(), Order.id.desc())
     )
     if selected:
         orders = orders.where(Order.user == selected)
 
-    total = sum(order.product.price for order in orders)
+    total = sum(order.usage.price for order in orders)
     title = f"{selected.name} の履歴" if selected else "家族全員の履歴"
     return render_template(
         "order_list.html",
@@ -49,17 +50,17 @@ def list():
 def add():
     if request.method == "POST":
         user_id = request.form["user_id"]
-        product_id = request.form["product_id"]
+        usage_id = request.form["usage_id"]
         order_date = parse_date(request.form.get("order_date"))
-        Order.create(user=user_id, product=product_id, order_date=order_date)
+        Order.create(user=user_id, usage=usage_id, order_date=order_date)
         return redirect(url_for("order.list"))
 
     users = User.select()
-    products = Product.select()
+    usages = Usage.select()
     return render_template(
         "order_add.html",
         users=users,
-        products=products,
+        usages=usages,
         today=date.today().isoformat(),
         selected_user=request.args.get("user", type=int),
     )
@@ -73,13 +74,13 @@ def edit(order_id):
 
     if request.method == "POST":
         order.user = request.form["user_id"]
-        order.product = request.form["product_id"]
+        order.usage = request.form["usage_id"]
         order.order_date = parse_date(request.form.get("order_date"))
         order.save()
         return redirect(url_for("order.list"))
 
     users = User.select()
-    products = Product.select()
+    usages = Usage.select()
     return render_template(
-        "order_edit.html", order=order, users=users, products=products
+        "order_edit.html", order=order, users=users, usages=usages
     )
