@@ -52,10 +52,10 @@
                 <td><a href="{{ url_for('order.edit', order_id=order.id) }}">編集</a></td>
                 <td>{{ order.order_date }}</td>
                 {% if not selected %}<td>{{ order.user.name }}</td>{% endif %}
-                <td>{{ order.product.name }}</td>
-                <td>{{ order.product.category }}</td>
-                <td>{{ "{:,}".format(order.product.price) }}円</td>
-                <td>{{ order.product.payment }}</td>
+                <td>{{ order.usage.name }}</td>
+                <td>{{ order.usage.category }}</td>
+                <td>{{ "{:,}".format(order.usage.price) }}円</td>
+                <td>{{ order.usage.payment }}</td>
             </tr>
             {% else %}
             <tr>
