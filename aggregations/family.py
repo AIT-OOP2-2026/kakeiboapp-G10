@@ -3,28 +3,10 @@ from datetime import date
 from peewee import fn
 from models import db, User, Usage, Order
 
-
-# 続柄の対応表
-position_map = {
-    1: "父",
-    2: "母",
-    3: "姉",
-    4: "弟"
-}
-
-
 def get_position_label(position):
-
-    # 日本語で登録されている場合
-    if position in ["父", "母", "姉", "弟"]:
+    # 日本語など文字列で登録されている場合はそのまま使用
+    if isinstance(position, str):
         return position
-
-    # 数字または数字文字列で登録されている場合
-    try:
-        return position_map.get(int(position), "その他")
-    except (ValueError, TypeError):
-        return "その他"
-
 
 def get_monthly_spending():
 
@@ -35,14 +17,10 @@ def get_monthly_spending():
         end_date = date(today.year + 1, 1, 1)
     else:
         end_date = date(today.year, today.month + 1, 1)
-
     members = {}
-
     with db.connection_context():
-
         # 家族メンバーを取得
         users = User.select().order_by(User.id)
-
         for user in users:
 
             position = get_position_label(user.position)
