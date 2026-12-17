@@ -14,7 +14,29 @@
     </ul>
 
     <form action="{{ url_for('usage.edit', usage_id=usage.id) }}" method="post">
+        <label>カテゴリー:
+            <select name="category" required>
+                <option value="食費" {% if usage.category == '食費' %}selected{% endif %}>食費</option>
+                <option value="日用品" {% if usage.category == '日用品' %}selected{% endif %}>日用品</option>
+                <option value="娯楽費" {% if usage.category == '娯楽費' %}selected{% endif %}>娯楽費</option>
+                <option value="ファッション" {% if usage.category == 'ファッション' %}selected{% endif %}>ファッション</option>
+                <option value="光熱費" {% if usage.category == '光熱費' %}selected{% endif %}>光熱費</option>
+                <option value="交通費" {% if usage.category == '交通費' %}selected{% endif %}>交通費</option>
+                <option value="医療費" {% if usage.category == '医療費' %}selected{% endif %}>医療費</option>
+                <option value="その他" {% if usage.category == 'その他' %}selected{% endif %}>その他</option>
+            </select>
+        </label><br>
         <label>用途: <input type="text" name="name" value="{{ usage.name }}" required></label><br>
+        <label>支払い方法:
+            <select name="payment" required>
+                <option value="現金" {% if usage.payment == '現金' %}selected{% endif %}>現金</option>
+                <option value="クレジットカード" {% if usage.payment == 'クレジットカード' %}selected{% endif %}>クレジットカード</option>
+                <option value="電子マネー" {% if usage.payment == '電子マネー' %}selected{% endif %}>電子マネー</option>
+                <option value="QR決済" {% if usage.payment == 'QR決済' %}selected{% endif %}>QR決済</option>
+                <option value="交通系ICカード" {% if usage.payment == '交通系ICカード' %}selected{% endif %}>交通系ICカード</option>
+                <option value="その他" {% if usage.payment == 'その他' %}selected{% endif %}>その他</option>
+            </select>
+        </label><br>
         <label>価格: <input type="number" step="1" name="price" value="{{ usage.price }}" required></label><br>
         <button type="submit">保存</button>
     </form>

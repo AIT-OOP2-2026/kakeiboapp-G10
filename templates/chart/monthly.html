@@ -1,0 +1,42 @@
+<!-- 月ごとの利用金額の推移（折れ線グラフ） -->
+<section class="dashboard-item">
+    <h2>月ごとの利用金額の推移（過去12か月）</h2>
+    <canvas id="monthly-chart"></canvas>
+    <p>12か月の合計：{{ "{:,}".format(monthly.totals | sum) }}円</p>
+</section>
+
+<!-- Flask から受け取った集計データ（JSON）。JavaScript から読み込んで使う -->
+<script id="monthly-data" type="application/json">{{ monthly | tojson }}</script>
+
+<script>
+    (() => {
+        const monthly = JSON.parse(document.getElementById("monthly-data").textContent);
+        new Chart(document.getElementById("monthly-chart"), {
+            type: "line",
+            data: {
+                labels: monthly.labels,
+                datasets: [{
+                    label: "利用金額（円）",
+                    data: monthly.totals,
+                    borderColor: "#2563eb",
+                    backgroundColor: "rgba(37, 99, 235, 0.15)",
+                    fill: true,
+                    tension: 0.2
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { callback: (value) => value.toLocaleString("ja-JP") + "円" }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: { label: (ctx) => ctx.parsed.y.toLocaleString("ja-JP") + "円" }
+                    }
+                }
+            }
+        });
+    })();
+</script>
