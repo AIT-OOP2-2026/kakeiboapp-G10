@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <title>家計簿アプリ</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+    <!-- グラフ描画ライブラリ（Chart.js） -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 </head>
 
 <body>
@@ -15,6 +17,9 @@
         <li><a href="{{ url_for('usage.list') }}">内訳</a></li>
         <li><a href="{{ url_for('order.list') }}">履歴</a></li>
     </ul>
+
+    <!-- 集計（グラフ）：1人1ファイルで include する -->
+    {% include 'chart/monthly.html' %}
 </body>
 
 </html>
