@@ -1,6 +1,7 @@
 from flask import Flask, render_template
 from models import initialize_database, Order, Usage
 from routes import blueprints
+from aggregations.monthly import monthly_totals
 
 app = Flask(__name__)
 
@@ -23,6 +24,7 @@ def index():
 
     return render_template(
         'index.html',
+        monthly=monthly_totals(),
         category_labels=list(category_totals.keys()),
         category_values=list(category_totals.values())
     )
