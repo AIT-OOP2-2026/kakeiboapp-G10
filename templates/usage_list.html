@@ -13,19 +13,21 @@
 
     </ul>
     <a href="{{ url_for('usage.add') }}">新規用途追加</a>
-    <table>
+    <table style="width: 100%; table-layout: fixed;">
         <thead>
             <tr>
-                <th>&nbsp;</th>
-                <th>用途</th>
-                <th>支払い方法</th>
-                <th>価格</th>
+                <th style="width: 60px;">&nbsp;</th>
+                <th style="width: 18%;">カテゴリー</th>
+                <th style="width: 36%;">用途</th>
+                <th style="width: 24%;">支払い方法</th>
+                <th style="width: 16%;">価格</th>
             </tr>
         </thead>
         <tbody>
             {% for usage in items %}
             <tr>
                 <td><a href="{{ url_for('usage.edit', usage_id=usage.id) }}">編集</a></td>
+                <td>{{ usage.category }}</td>
                 <td>{{ usage.name }}</td>
                 <td>{{ usage.payment }}</td>
                 <td>{{ usage.price }}</td>
