@@ -1,0 +1,157 @@
+<div class="chart-container">
+
+    <h2>家族メンバー別・支払い方法の割合</h2>
+
+    <div class="chart-area">
+        <canvas id="monthlySpendingChart"></canvas>
+    </div>
+
+    <p id="errorMessage" class="error-message"></p>
+
+</div>
+
+<style>
+    .chart-container {
+        max-width: 1000px;
+        margin: 30px auto;
+        padding: 25px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .chart-container h2 {
+        text-align: center;
+        font-size: 20px;
+        margin-bottom: 25px;
+    }
+
+    .chart-area {
+        position: relative;
+        width: 100%;
+        height: 450px;
+    }
+
+    .error-message {
+        color: red;
+        text-align: center;
+        margin-top: 15px;
+    }
+</style>
+
+<script>
+
+    async function loadMonthlySpendingChart() {
+        try {
+            const response = await fetch("/api/monthly-spending");
+
+            if (!response.ok) {
+                throw new Error("データの取得に失敗しました。");
+            }
+
+            const result = await response.json();
+
+            const ctx = document
+                .getElementById("monthlySpendingChart")
+                .getContext("2d");
+
+            // 各メンバーの合計金額を計算
+            const totals = result.labels.map((_, index) => {
+                return result.datasets.reduce((sum, dataset) => {
+                    return sum + Number(dataset.data[index] || 0);
+                }, 0);
+            });
+
+            // 金額はそのまま、割合はツールチップに表示
+            const datasets = result.datasets.map(dataset => ({
+                ...dataset,
+                data: dataset.data.map(value => Number(value || 0))
+            }));
+
+            new Chart(ctx, {
+                type: "bar",
+
+                data: {
+                    labels: result.labels,
+                    datasets: datasets
+                },
+
+                options: {
+                    indexAxis: "y",
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: "家族メンバー別・支払い方法別の月間支出"
+                        },
+
+                        legend: {
+                            display: true,
+                            position: "bottom"
+                        },
+
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    const amount = context.parsed.x || 0;
+                                    const total = totals[context.dataIndex];
+
+                                    const percentage = total > 0
+                                        ? amount / total * 100
+                                        : 0;
+
+                                    return (
+                                        context.dataset.label +
+                                        "：" +
+                                        amount.toLocaleString("ja-JP") +
+                                        "円（" +
+                                        percentage.toFixed(1) +
+                                        "%）"
+                                    );
+                                }
+                            }
+                        }
+                    },
+
+                    scales: {
+                        x: {
+                            stacked: true,
+                            beginAtZero: true,
+
+                            title: {
+                                display: true,
+                                text: "使用した金額（円）"
+                            },
+
+                            ticks: {
+                                callback: function (value) {
+                                    return Number(value).toLocaleString("ja-JP") + "円";
+                                }
+                            }
+                        },
+
+                        y: {
+                            stacked: true,
+
+                            title: {
+                                display: true,
+                                text: "家族メンバー"
+                            }
+                        }
+                    }
+                }
+            });
+
+        } catch (error) {
+            console.error(error);
+
+            document.getElementById("errorMessage").textContent =
+                "グラフの読み込みに失敗しました。";
+        }
+    }
+
+    loadMonthlySpendingChart();
+
+</script>
