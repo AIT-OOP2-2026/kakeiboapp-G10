@@ -1,5 +1,5 @@
 from flask import Flask, render_template
-from models import initialize_database
+from models import initialize_database, Usage  # ← Order を Usage に変更
 from routes import blueprints
 
 app = Flask(__name__)
@@ -14,7 +14,18 @@ for blueprint in blueprints:
 # ホームページのルート
 @app.route('/')
 def index():
-    return render_template('index.html')
+    # 内訳（Usage）からカテゴリーごとの合計金額を集計
+    category_totals = {}
+    for usage in Usage.select():
+        cat = usage.category
+        price = int(usage.price)
+        category_totals[cat] = category_totals.get(cat, 0) + price
+
+    return render_template(
+        'index.html',
+        category_labels=list(category_totals.keys()),
+        category_values=list(category_totals.values())
+    )
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8080, debug=True)

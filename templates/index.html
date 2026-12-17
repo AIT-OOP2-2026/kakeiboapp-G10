@@ -5,16 +5,18 @@
     <meta charset="UTF-8">
     <title>家計簿アプリ</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
     <h1>家計簿アプリ</h1>
     <ul>
-
         <li><a href="{{ url_for('user.list') }}">ユーザー（家族）</a></li>
         <li><a href="{{ url_for('usage.list') }}">内訳</a></li>
         <li><a href="{{ url_for('order.list') }}">履歴</a></li>
     </ul>
+
+    {% include 'chart/category.html' %}
 </body>
 
 </html>
