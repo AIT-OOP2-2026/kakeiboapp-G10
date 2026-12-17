@@ -1,6 +1,7 @@
 from flask import Flask, render_template
 from models import initialize_database
 from routes import blueprints
+from aggregations.family import get_monthly_spending
 
 app = Flask(__name__)
 
