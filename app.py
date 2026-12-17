@@ -1,5 +1,5 @@
 from flask import Flask, render_template
-from models import initialize_database, Usage  # ← Order を Usage に変更
+from models import initialize_database, Order, Usage
 from routes import blueprints
 
 app = Flask(__name__)
@@ -16,9 +16,9 @@ for blueprint in blueprints:
 def index():
     # 内訳（Usage）からカテゴリーごとの合計金額を集計
     category_totals = {}
-    for usage in Usage.select():
-        cat = usage.category
-        price = int(usage.price)
+    for order in Order.select(Order, Usage).join(Usage):
+        cat = order.usage.category
+        price = int(order.usage.price)
         category_totals[cat] = category_totals.get(cat, 0) + price
 
     return render_template(
