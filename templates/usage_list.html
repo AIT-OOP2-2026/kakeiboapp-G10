@@ -18,6 +18,7 @@
             <tr>
                 <th>&nbsp;</th>
                 <th>用途</th>
+                <th>支払い方法</th>
                 <th>価格</th>
             </tr>
         </thead>
@@ -26,6 +27,7 @@
             <tr>
                 <td><a href="{{ url_for('usage.edit', usage_id=usage.id) }}">編集</a></td>
                 <td>{{ usage.name }}</td>
+                <td>{{ usage.payment }}</td>
                 <td>{{ usage.price }}</td>
             </tr>
             {% endfor %}

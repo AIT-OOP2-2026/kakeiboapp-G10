@@ -3,6 +3,7 @@ from .db import db
 
 class Usage(Model):
     name = CharField()
+    payment = CharField()
     price = DecimalField()
 
     class Meta:

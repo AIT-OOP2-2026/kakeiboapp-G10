@@ -17,8 +17,9 @@ def add():
     # POSTで送られてきたデータは登録
     if request.method == 'POST':
         name = request.form['name']
+        payment = request.form['payment']
         price = request.form['price']
-        Usage.create(name=name, price=price)
+        Usage.create(name=name, payment=payment, price=price)
         return redirect(url_for('usage.list'))
     
     return render_template('usage_add.html')
@@ -32,6 +33,7 @@ def edit(usage_id):
 
     if request.method == 'POST':
         usage.name = request.form['name']
+        usage.payment = request.form['payment']
         usage.price = request.form['price']
         usage.save()
         return redirect(url_for('usage.list'))
