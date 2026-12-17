@@ -6,18 +6,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>家計簿アプリ</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- グラフ描画ライブラリ（Chart.js） -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 </head>
 
 <body>
     <h1>家計簿アプリ</h1>
     <ul>
-
         <li><a href="{{ url_for('user.list') }}">ユーザー（家族）</a></li>
         <li><a href="{{ url_for('usage.list') }}">内訳</a></li>
         <li><a href="{{ url_for('order.list') }}">履歴</a></li>
     </ul>
     {% include 'chart/family.html' %}
+
+    {% include 'chart/category.html' %}
+    <!-- 集計（グラフ）：1人1ファイルで include する -->
+    {% include 'chart/monthly.html' %}
 </body>
 
 </html>
