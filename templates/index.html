@@ -12,12 +12,12 @@
 <body>
     <h1>家計簿アプリ</h1>
     <ul>
-
         <li><a href="{{ url_for('user.list') }}">ユーザー（家族）</a></li>
         <li><a href="{{ url_for('usage.list') }}">内訳</a></li>
         <li><a href="{{ url_for('order.list') }}">履歴</a></li>
     </ul>
 
+    {% include 'chart/category.html' %}
     <!-- 集計（グラフ）：1人1ファイルで include する -->
     {% include 'chart/monthly.html' %}
 </body>
