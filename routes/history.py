@@ -1,4 +1,3 @@
-
 from flask import Blueprint, render_template, request, redirect, url_for
 from models import Order, User, Usage
 from datetime import date
@@ -37,7 +36,7 @@ def list():
     total = sum(order.usage.price for order in orders)
     title = f"{selected.name} の履歴" if selected else "家族全員の履歴"
     return render_template(
-        "order_list.html",
+        "history_list.html",
         title=title,
         items=orders,
         users=users,
@@ -58,7 +57,7 @@ def add():
     users = User.select()
     usages = Usage.select()
     return render_template(
-        "order_add.html",
+        "history_add.html",
         users=users,
         usages=usages,
         today=date.today().isoformat(),
@@ -82,5 +81,5 @@ def edit(order_id):
     users = User.select()
     usages = Usage.select()
     return render_template(
-        "order_edit.html", order=order, users=users, usages=usages
+        "history_edit.html", order=order, users=users, usages=usages
     )
