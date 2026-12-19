@@ -373,88 +373,50 @@ http://localhost:8080/
 
 ```text
 kakeiboapp-G10/
-├── app.py
-├── README.md
-├── models/
-│   ├── __init__.py
-│   ├── db.py
-│   ├── user.py
-│   ├── usage.py
-│   └── history.py
-├── routes/
-│   ├── __init__.py
-│   ├── user.py
-│   ├── usage.py
-│   ├── history.py
-│   └── family.py
-├── aggregations/
-│   ├── family.py
-│   └── monthly.py
-├── templates/
-│   ├── index.html
-│   ├── user_add.html
-│   ├── user_edit.html
-│   ├── user_list.html
-│   ├── usage_add.html
-│   ├── usage_edit.html
-│   ├── usage_list.html
-│   ├── history_add.html
-│   ├── history_edit.html
-│   ├── history_list.html
-│   └── chart/
-│       ├── family.html
-│       ├── category.html
-│       └── monthly.html
-└── static/
-    └── base-style.css
+├── app.py                  # データベースの初期化、Blueprintの登録、集計データの取得、トップページの表示、Flaskサーバの起動
+├── README.md               # アプリケーションの概要、機能、使い方などの説明
+├── models/                 # Peeweeを用いたデータ構造の定義、データベースの管理
+│   ├── __init__.py         # 各モデルの管理、データベースのテーブル作成
+│   ├── db.py               # SQLiteのデータベース接続の定義
+│   ├── user.py             # 名前、続柄のデータ構造の定義
+│   ├── usage.py            # カテゴリー、内容、金額、支払い方法のデータ構造の定義
+│   └── history.py          # ユーザと内訳の関連付け、日付のデータ構造の定義
+├── routes/                 # URLに対応する処理、データの登録・取得・編集、集計データを返すAPIの処理
+│   ├── __init__.py         # 各Blueprintの取りまとめ
+│   ├── user.py             # ユーザの登録・一覧表示・編集処理
+│   ├── usage.py            # 内訳の登録・一覧表示・編集処理
+│   ├── history.py          # 履歴の登録・一覧表示・編集、表示切り替え、合計金額の計算・表示
+│   └── family.py           # 集計結果をJSON形式で返すAPIを提供する
+├── aggregations/           # 支出履歴を基にした集計処理
+│   ├── family.py           # 当月の履歴を基に、家族ごとの支出金額を支払い方法別に集計する
+│   └── monthly.py          # 今月を含む過去12か月の支出金額を月ごとに集計する
+├── templates/              # Jinjaを用いたHTML画面の表示
+│   ├── index.html          # トップページの表示、各管理画面への移動、Chart.jsの読み込み、各グラフのテンプレートの読み込み
+│   ├── user_add.html       # ユーザの新規登録画面
+│   ├── user_edit.html      # ユーザの編集画面
+│   ├── user_list.html      # ユーザの一覧画面
+│   ├── usage_add.html      # 内訳の新規登録画面
+│   ├── usage_edit.html     # 内訳の編集画面
+│   ├── usage_list.html     # 内訳の一覧画面
+│   ├── history_add.html    # 履歴の新規登録画面
+│   ├── history_edit.html   # 履歴の編集画面
+│   ├── history_list.html   # 履歴の一覧画面
+│   └── chart/              # JavaScriptとChart.jsを用いた各グラフの描画・表示
+│       ├── family.html     # APIから集計結果を取得し、横向きの積み上げ棒グラフを描画する
+│       ├── category.html   # カテゴリー別の支出金額や割合を円グラフとして描画する
+│       └── monthly.html    # 月別の支出金額を折れ線グラフとして描画し、12か月分の合計金額を表示する
+└── static/                 # CSSなどの静的ファイルの管理
+    └── base-style.css      # 各画面の共通スタイルの定義
 ```
 
-### 10.2. アプリケーションの共通部分
-
-| ファイル・ディレクトリ | 役割 |
-| :--- | :--- |
-| `app.py` | データベースの初期化、Blueprintの登録、集計データの取得、トップページの表示、Flaskサーバの起動 |
-| `models/` | Peeweeを用いたデータ構造の定義、データベースの管理 |
-| `models/__init__.py` | 各モデルの管理、データベースのテーブル作成 |
-| `models/db.py` | SQLiteのデータベース接続の定義 |
-| `routes/` | URLに対応する処理、データの登録・取得・編集、集計データを返すAPIの処理 |
-| `routes/__init__.py` | 各Blueprintの取りまとめ |
-| `aggregations/` | 支出履歴を基にした集計処理 |
-| `templates/` | Jinjaを用いたHTML画面の表示 |
-| `templates/index.html` | トップページの表示、各管理画面への移動、Chart.jsの読み込み、各グラフのテンプレートの読み込み |
-| `templates/chart/` | JavaScriptとChart.jsを用いた各グラフの描画・表示 |
-| `static/` | CSSなどの静的ファイルの管理 |
-
-### 10.3. 各管理機能の構成
-
-以下は家計簿アプリの各管理機能に関するファイルと役割をまとめた表である。
-
-| 管理対象 | ファイル | 家計簿アプリでの役割 |
-| :--- | :--- | :--- |
-| ユーザ | `models/user.py` | 名前、続柄のデータ構造の定義 |
-| ユーザ | `routes/user.py` | ユーザの登録・一覧表示・編集処理 |
-| ユーザ | `templates/user_add.html` | ユーザの新規登録画面 |
-| ユーザ | `templates/user_list.html` | ユーザの一覧画面 |
-| ユーザ | `templates/user_edit.html` | ユーザの編集画面 |
-| 内訳 | `models/usage.py` | カテゴリー、内容、金額、支払い方法のデータ構造の定義 |
-| 内訳 | `routes/usage.py` | 内訳の登録・一覧表示・編集処理 |
-| 内訳 | `templates/usage_add.html` | 内訳の新規登録画面 |
-| 内訳 | `templates/usage_list.html` | 内訳の一覧画面 |
-| 内訳 | `templates/usage_edit.html` | 内訳の編集画面 |
-| 履歴 | `models/history.py` | ユーザと内訳の関連付け、日付のデータ構造の定義 |
-| 履歴 | `routes/history.py` | 履歴の登録・一覧表示・編集、表示切り替え、合計金額の計算・表示 |
-| 履歴 | `templates/history_add.html` | 履歴の新規登録画面 |
-| 履歴 | `templates/history_list.html` | 履歴の一覧画面 |
-| 履歴 | `templates/history_edit.html` | 履歴の編集画面 |
-
-### 10.4. データ登録時の処理の流れ
+### 10.2. データ登録時の処理の流れ
 
 1. `templates/` の登録画面からデータを入力・送信する。
 2. `routes/` の対応する処理で送信されたデータを受け取る。
 3. `models/` で定義されたモデルを用いてSQLiteにデータを保存する。
 4. 保存したデータを取得し、HTMLテンプレートを用いて一覧画面に表示する。
 
-### 10.5. 集計機能の構成
+### 10.3. 集計機能の構成
 
 以下はトップページに表示する集計グラフに関するファイルと役割をまとめた表である。
 
@@ -473,7 +435,7 @@ kakeiboapp-G10/
 
 これにより、各メンバーが担当するグラフの処理を分けて開発することができ、各グラフの修正や機能の追加を行いやすくしている。
 
-### 10.6. 集計時の処理の流れ
+### 10.4. 集計時の処理の流れ
 
 #### 家族別・支払い方法別の積み上げ棒グラフ
 
