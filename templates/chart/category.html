@@ -1,5 +1,5 @@
 <div style="width: 100%; max-width: 450px; margin: 20px auto;">
-    <h2>カテゴリー別支出</h2>
+    <h2>今月のカテゴリー別支出</h2>
     {% if category_labels %}
         <canvas id="categoryPieChart"></canvas>
         <script>
@@ -41,6 +41,6 @@
             });
         </script>
     {% else %}
-        <p>まだ支出データが登録されていません。</p>
+        <p>今月の支出データはまだ登録されていません。</p>
     {% endif %}
 </div>
